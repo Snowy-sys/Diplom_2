@@ -4,6 +4,7 @@ import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.provider.Arguments;
 
+import java.util.UUID;
 import java.util.stream.Stream;
 
 public class RestBaseClass {
@@ -19,7 +20,7 @@ public class RestBaseClass {
     public String apiUserLogin = "/auth/login";
 
     // Тестовые данные для регистрации и авторизации
-    protected static final String TEST_EMAIL = "AuthTest@yandex.ru";
+    protected static final String TEST_EMAIL = "AuthTestLogin@test.ru";
     protected static final String TEST_PASSWORD = "AuthTestPassword";
     protected static final String TEST_NAME = "AuthTester";
 
@@ -39,5 +40,25 @@ public class RestBaseClass {
                 Arguments.of(TEST_EMAIL, TEST_PASSWORD + 1)
         );
     }
+
+    /*Методы для параметризации класса UserLoginTest*/
+    private static Stream<Arguments> changeUserDataCredentialsProvider() {
+        return Stream.of(
+                Arguments.of(TEST_EMAIL + 1, "", ""),
+                Arguments.of(TEST_EMAIL + 1, TEST_PASSWORD + 1, ""),
+                Arguments.of(TEST_EMAIL + 1, "", TEST_NAME + 1),
+                Arguments.of(TEST_EMAIL + 1, TEST_PASSWORD + 1, TEST_NAME + 1)
+        );
+    }
+
+    private static Stream<Arguments> changeUserDataCredentialsProviderWithoutEmail() {
+        return Stream.of(
+                Arguments.of(TEST_PASSWORD + 1, ""),
+                Arguments.of("", TEST_NAME + 1),
+                Arguments.of(TEST_PASSWORD + 1, TEST_NAME + 1)
+        );
+    }
+
+
 
 }

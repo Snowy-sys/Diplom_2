@@ -3,6 +3,8 @@ package steps.usercreation;
 import baseclass.RestBaseClass;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
+import lombok.Getter;
+import lombok.Setter;
 import pojomodels.UserCreationPojo;
 
 import static io.restassured.RestAssured.given;
@@ -12,6 +14,9 @@ public class PostMainSteps extends RestBaseClass {
     protected String email;
     protected String password;
     protected String name;
+
+    @Getter
+    @Setter
     protected String accessToken;
 
     @Step("Создать нового пользователя по эндпоинту /auth/register")
@@ -63,5 +68,4 @@ public class PostMainSteps extends RestBaseClass {
         return response;
 
     }
-
 }
