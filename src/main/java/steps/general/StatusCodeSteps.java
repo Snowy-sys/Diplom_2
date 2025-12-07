@@ -22,5 +22,9 @@ public class StatusCodeSteps {
         response.then().statusCode(SC_CREATED);
     }
 
+    @Step("Проверка статуса кода 401")
+    public void checkCodeStatusUnauthorized401(Response response){
+        response.then().statusCode(SC_UNAUTHORIZED);
+    }
 
 }

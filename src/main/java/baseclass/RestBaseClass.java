@@ -16,6 +16,7 @@ public class RestBaseClass {
     // Эндпоинты
     public String apiUserCreation = "/auth/register";
     public String apiUserInformation = "/auth/user";
+    public String apiUserLogin = "/auth/login";
 
     // Тестовые данные для регистрации и авторизации
     protected static final String TEST_EMAIL = "AuthTest@yandex.ru";
@@ -28,6 +29,14 @@ public class RestBaseClass {
                 Arguments.of("", TEST_PASSWORD, TEST_NAME),
                 Arguments.of(TEST_EMAIL, "", TEST_NAME),
                 Arguments.of(TEST_EMAIL, TEST_PASSWORD, "")
+        );
+    }
+
+    /*Методы для параметризации класса UserLoginTest*/
+    private static Stream<Arguments> logInUncorrectCredentialsProvider() {
+        return Stream.of(
+                Arguments.of(TEST_EMAIL + 1, TEST_PASSWORD),
+                Arguments.of(TEST_EMAIL, TEST_PASSWORD + 1)
         );
     }
 

@@ -19,7 +19,6 @@ public class UserCreationTest extends RestBaseClass {
     private StatusCodeSteps statusCodeSteps;
     private MessageSteps messageSteps;
     private PostMainSteps postMainSteps;
-    private steps.usercreation.ResponseSteps responseStepsUserCreation;
 
     @BeforeEach
     @DisplayName("Инициализация конструкторов с шагами тестов")
@@ -29,7 +28,6 @@ public class UserCreationTest extends RestBaseClass {
         statusCodeSteps = new StatusCodeSteps();
         messageSteps = new MessageSteps();
         postMainSteps = new PostMainSteps();
-        responseStepsUserCreation = new steps.usercreation.ResponseSteps();
     }
 
     @AfterEach
@@ -50,10 +48,10 @@ public class UserCreationTest extends RestBaseClass {
         statusCodeSteps.checkSuccessfulCodeStatus200(response);
         responseSteps.checkSuccessfulResponse(response);
 
-        responseStepsUserCreation.checkAccessTokenNewUser(response);
-        responseStepsUserCreation.checkRefreshTokenNewUser(response);
-        responseStepsUserCreation.checkEmailNewUser(response);
-        responseStepsUserCreation.checkNameNewUser(response);
+        responseSteps.checkAccessTokenNewUser(response);
+        responseSteps.checkRefreshTokenNewUser(response);
+        responseSteps.checkEmailNewUser(response);
+        responseSteps.checkNameNewUser(response);
 
         generalSteps.printResponseBodyToConsole(response);
 
@@ -71,10 +69,10 @@ public class UserCreationTest extends RestBaseClass {
         statusCodeSteps.checkSuccessfulCodeStatus200(firstResponse);
         responseSteps.checkSuccessfulResponse(firstResponse);
 
-        responseStepsUserCreation.checkAccessTokenNewUser(firstResponse);
-        responseStepsUserCreation.checkRefreshTokenNewUser(firstResponse);
-        responseStepsUserCreation.checkEmailNewUser(firstResponse);
-        responseStepsUserCreation.checkNameNewUser(firstResponse);
+        responseSteps.checkAccessTokenNewUser(firstResponse);
+        responseSteps.checkRefreshTokenNewUser(firstResponse);
+        responseSteps.checkEmailNewUser(firstResponse);
+        responseSteps.checkNameNewUser(firstResponse);
 
         generalSteps.printResponseBodyToConsole(firstResponse);
 
