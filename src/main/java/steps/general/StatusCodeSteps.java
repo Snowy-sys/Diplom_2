@@ -1,0 +1,26 @@
+package steps.general;
+
+import io.qameta.allure.Step;
+import io.restassured.response.Response;
+
+import static org.apache.http.HttpStatus.*;
+
+public class StatusCodeSteps {
+
+    @Step("Проверка статуса кода 403")
+    public void checkCodeStatusWithErrorInFieldsOrWithoutFields403(Response response){
+        response.then().statusCode(SC_FORBIDDEN);
+    }
+
+    @Step("Проверка статуса кода 200")
+    public void checkSuccessfulCodeStatus200(Response response){
+        response.then().statusCode(SC_OK);
+    }
+
+    @Step("Проверка статуса кода 201")
+    public void checkSuccessfulCodeStatus201(Response response){
+        response.then().statusCode(SC_CREATED);
+    }
+
+
+}
