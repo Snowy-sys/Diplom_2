@@ -72,5 +72,4 @@ public class UserLoginTest extends RestBaseClass {
 
         generalSteps.printResponseBodyToConsole(response);
     }
-
 }

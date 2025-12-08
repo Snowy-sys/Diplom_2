@@ -68,7 +68,7 @@ public class PostMainSteps extends steps.usercreation.PostMainSteps {
 
     }
 
-    @Step("Создание заказа в системе БЕЗ авторизации по эндпоиту /api/orders")
+    @Step("Создание заказа в системе C авторизацией по эндпоиту /api/orders")
     public Response sendPostRequestOrderCreationWithAuthorised(String[] ingredient){
 
         OrderCreationPojo orderCreationPojo =

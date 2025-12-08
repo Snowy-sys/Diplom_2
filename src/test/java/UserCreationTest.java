@@ -103,5 +103,4 @@ public class UserCreationTest extends RestBaseClass {
         messageSteps.checkMessageWithoutRequiredFields(response);
         generalSteps.printResponseBodyToConsole(response);
     }
-
 }

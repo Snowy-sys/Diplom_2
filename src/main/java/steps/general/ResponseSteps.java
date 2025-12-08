@@ -48,4 +48,29 @@ public class ResponseSteps {
         response.then().assertThat().body("order.number", notNullValue());
     }
 
+    @Step("Проверка наличия статуса заказа в ответе")
+    public void checkOrderStatus(Response response) {
+        response.then().assertThat().body("orders.status", notNullValue());
+    }
+
+    @Step("Проверка общего числа заказов в ответе")
+    public void checkTotalOrders(Response response) {
+        response.then().assertThat().body("total", notNullValue());
+    }
+
+    @Step("Проверка общего числа заказов за текущий день в ответе")
+    public void checkTotalTodayOrders(Response response) {
+        response.then().assertThat().body("totalToday", notNullValue());
+    }
+
+    @Step("Проверка даты создания заказа в ответе")
+    public void checkCreatedAtOrders(Response response) {
+        response.then().assertThat().body("orders.createdAt", notNullValue());
+    }
+
+    @Step("Проверка даты обновления заказа в ответе")
+    public void checkUpdatedAtOrders(Response response) {
+        response.then().assertThat().body("orders.updatedAt", notNullValue());
+    }
+
 }

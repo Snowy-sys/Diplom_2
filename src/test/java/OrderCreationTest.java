@@ -38,7 +38,7 @@ public class OrderCreationTest extends RestBaseClass {
     @AfterEach
     @DisplayName("Удаление нового пользователя после создания")
     public void deleteNewUser() {
-        postMainSteps.deleteUserIfExists();
+        postMainStepsUserCreation.deleteUserIfExists();
     }
 
     @ParameterizedTest
@@ -124,7 +124,7 @@ public class OrderCreationTest extends RestBaseClass {
     }
 
     @Test
-    @DisplayName("Создание заказа БЕЗ ингредиентов")
+    @DisplayName("Попытка создания заказа БЕЗ ингредиентов")
     public void createOrderWithoutIngredients(){
 
         Response response =
@@ -138,7 +138,7 @@ public class OrderCreationTest extends RestBaseClass {
     }
 
     @Test
-    @DisplayName("Создание заказа с неверным хэшем ингредиента")
+    @DisplayName("Попытка создания заказа с неверным хэшем ингредиента")
     public void createOrderIncorrectHashOfIngredient(){
 
         String id1 = postMainSteps.getIngredientIdByIndex(1);
@@ -150,5 +150,4 @@ public class OrderCreationTest extends RestBaseClass {
 
         generalSteps.printResponseBodyToConsole(response);
     }
-
 }
