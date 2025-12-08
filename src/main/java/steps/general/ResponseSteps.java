@@ -38,4 +38,14 @@ public class ResponseSteps {
         response.then().assertThat().body("user.name", notNullValue());
     }
 
+    @Step("Проверка наличия имени заказа в ответе")
+    public void checkNameNewOrder(Response response) {
+        response.then().assertThat().body("name", notNullValue());
+    }
+
+    @Step("Проверка наличия номера заказа в ответе")
+    public void checkOrderNumberNewOrder(Response response) {
+        response.then().assertThat().body("order.number", notNullValue());
+    }
+
 }

@@ -27,4 +27,14 @@ public class StatusCodeSteps {
         response.then().statusCode(SC_UNAUTHORIZED);
     }
 
+    @Step("Проверка статуса кода 500")
+    public void checkCodeStatusInternalServerError500(Response response){
+        response.then().statusCode(SC_INTERNAL_SERVER_ERROR);
+    }
+
+    @Step("Проверка статуса кода 400")
+    public void checkCodeStatusBadRequest400(Response response){
+        response.then().statusCode(SC_BAD_REQUEST);
+    }
+
 }

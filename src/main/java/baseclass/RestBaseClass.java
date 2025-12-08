@@ -18,6 +18,8 @@ public class RestBaseClass {
     public String apiUserCreation = "/auth/register";
     public String apiUserInformation = "/auth/user";
     public String apiUserLogin = "/auth/login";
+    public String apiOrderCreate = "/orders";
+    public String apiIngredientList = "/ingredients";
 
     // Тестовые данные для регистрации и авторизации
     protected static final String TEST_EMAIL = "AuthTestLogin@test.ru";
@@ -56,6 +58,22 @@ public class RestBaseClass {
                 Arguments.of(TEST_PASSWORD + 1, ""),
                 Arguments.of("", TEST_NAME + 1),
                 Arguments.of(TEST_PASSWORD + 1, TEST_NAME + 1)
+        );
+    }
+
+    private static Stream<Arguments> creationOrderCredentialsProvider() {
+        return Stream.of(
+                Arguments.of("6"),
+                Arguments.of("5"),
+                Arguments.of("8")
+        );
+    }
+
+    private static Stream<Arguments> creationOrderIndexesCredentialsProvider() {
+        return Stream.of(
+                Arguments.of("0", "2"),
+                Arguments.of("1", "3"),
+                Arguments.of("4", "5")
         );
     }
 
