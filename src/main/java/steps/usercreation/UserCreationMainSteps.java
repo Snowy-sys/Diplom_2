@@ -9,7 +9,7 @@ import pojomodels.UserCreationPojo;
 
 import static io.restassured.RestAssured.given;
 
-public class PostMainSteps extends RestBaseClass {
+public class UserCreationMainSteps extends RestBaseClass {
 
     protected String email;
     protected String password;
@@ -46,8 +46,6 @@ public class PostMainSteps extends RestBaseClass {
         return response;
     }
 
-
-
     @Step("Удаление нового пользователя если он существует")
     public Response deleteUserIfExists() {
 
@@ -66,6 +64,5 @@ public class PostMainSteps extends RestBaseClass {
                 .delete(apiUserInformation);
 
         return response;
-
     }
 }

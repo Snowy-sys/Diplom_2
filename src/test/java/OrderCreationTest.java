@@ -10,7 +10,7 @@ import steps.general.GeneralSteps;
 import steps.general.ResponseSteps;
 import steps.general.StatusCodeSteps;
 import steps.ordercreation.MessageSteps;
-import steps.ordercreation.PostMainSteps;
+import steps.ordercreation.OrderCreationMainSteps;
 
 public class OrderCreationTest extends RestBaseClass {
 
@@ -18,9 +18,9 @@ public class OrderCreationTest extends RestBaseClass {
     private ResponseSteps responseSteps;
     private StatusCodeSteps statusCodeSteps;
     private MessageSteps messageSteps;
-    private PostMainSteps postMainSteps;
+    private OrderCreationMainSteps postMainSteps;
 
-    private steps.usercreation.PostMainSteps postMainStepsUserCreation;
+    private OrderCreationMainSteps userCreationMainStepsOrderCreation;
 
     @BeforeEach
     @DisplayName("Инициализация конструкторов с шагами тестов")
@@ -29,16 +29,16 @@ public class OrderCreationTest extends RestBaseClass {
         responseSteps = new ResponseSteps();
         statusCodeSteps = new StatusCodeSteps();
         messageSteps = new MessageSteps();
-        postMainSteps = new PostMainSteps();
+        postMainSteps = new OrderCreationMainSteps();
 
-        postMainStepsUserCreation = new steps.usercreation.PostMainSteps();
+        userCreationMainStepsOrderCreation = new OrderCreationMainSteps();
         postMainSteps.sendGetRequestListIngredient();
     }
 
     @AfterEach
     @DisplayName("Удаление нового пользователя после создания")
     public void deleteNewUser() {
-        postMainStepsUserCreation.deleteUserIfExists();
+        userCreationMainStepsOrderCreation.deleteUserIfExists();
     }
 
     @ParameterizedTest
@@ -64,8 +64,8 @@ public class OrderCreationTest extends RestBaseClass {
     @DisplayName("Создание заказа из одного ингредиента С авторизацией")
     public void createOrderWithIngredientsWithAuthorised(int i1){
 
-        postMainStepsUserCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
-        postMainSteps.setAccessToken(postMainStepsUserCreation.getAccessToken());
+        userCreationMainStepsOrderCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
+        postMainSteps.setAccessToken(userCreationMainStepsOrderCreation.getAccessToken());
 
         String id1 = postMainSteps.getIngredientIdByIndex(i1);
 
@@ -105,8 +105,8 @@ public class OrderCreationTest extends RestBaseClass {
     @DisplayName("Создание заказа из двух ингредиентов С авторизацией")
     public void createOrderWithIngredientsIndexesWithAuthorised(int i1, int i2){
 
-        postMainStepsUserCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
-        postMainSteps.setAccessToken(postMainStepsUserCreation.getAccessToken());
+        userCreationMainStepsOrderCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
+        postMainSteps.setAccessToken(userCreationMainStepsOrderCreation.getAccessToken());
 
         String id1 = postMainSteps.getIngredientIdByIndex(i1);
         String id2 = postMainSteps.getIngredientIdByIndex(i2);

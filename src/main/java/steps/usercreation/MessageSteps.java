@@ -16,5 +16,4 @@ public class MessageSteps {
     public void checkMessageWithoutRequiredFields(Response response) {
         response.then().assertThat().body("message", equalTo("Email, password and name are required fields"));
     }
-
 }

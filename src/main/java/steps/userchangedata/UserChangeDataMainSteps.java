@@ -3,11 +3,11 @@ package steps.userchangedata;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
 import pojomodels.UserChangeDataPojo;
-import steps.usercreation.PostMainSteps;
+import steps.usercreation.UserCreationMainSteps;
 
 import static io.restassured.RestAssured.given;
 
-public class PatchMainSteps extends PostMainSteps {
+public class UserChangeDataMainSteps extends UserCreationMainSteps {
 
     @Step("Изменение данных пользователя в системе по эндпоиту /auth/user")
     public Response sendPatchRequestChangeData(String email, String password, String name){
@@ -30,7 +30,6 @@ public class PatchMainSteps extends PostMainSteps {
                         .body(userChangeDataPojo)
                         .when()
                         .patch(apiUserInformation);
-
     }
 
     @Step("Изменение данных пользователя БЕЗ email в системе по эндпоиту /auth/user")
@@ -54,7 +53,6 @@ public class PatchMainSteps extends PostMainSteps {
                 .body(userChangeDataPojo)
                 .when()
                 .patch(apiUserInformation);
-
     }
 
     @Step("Изменение данных пользователя БЕЗ авторизации в системе по эндпоиту /auth/user")
@@ -69,6 +67,5 @@ public class PatchMainSteps extends PostMainSteps {
                 .body(userChangeDataPojo)
                 .when()
                 .patch(apiUserInformation);
-
     }
 }

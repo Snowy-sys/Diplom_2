@@ -10,8 +10,8 @@ import steps.general.GeneralSteps;
 import steps.general.ResponseSteps;
 import steps.general.StatusCodeSteps;
 import steps.userchangedata.MessageSteps;
-import steps.userchangedata.PatchMainSteps;
-import steps.usercreation.PostMainSteps;
+import steps.userchangedata.UserChangeDataMainSteps;
+import steps.usercreation.UserCreationMainSteps;
 
 public class UserChangeDataTest extends RestBaseClass {
 
@@ -19,8 +19,8 @@ public class UserChangeDataTest extends RestBaseClass {
     private ResponseSteps responseSteps;
     private StatusCodeSteps statusCodeSteps;
     private MessageSteps messageSteps;
-    private PatchMainSteps patchMainSteps;
-    private PostMainSteps postMainSteps;
+    private UserChangeDataMainSteps userChangeDataMainSteps;
+    private UserCreationMainSteps userCreationMainSteps;
 
     @BeforeEach
     @DisplayName("Инициализация конструкторов с шагами тестов и создание нового пользователя")
@@ -29,26 +29,27 @@ public class UserChangeDataTest extends RestBaseClass {
         responseSteps = new ResponseSteps();
         statusCodeSteps = new StatusCodeSteps();
         messageSteps = new MessageSteps();
-        patchMainSteps = new PatchMainSteps();
-        postMainSteps = new PostMainSteps();
+        userChangeDataMainSteps = new UserChangeDataMainSteps();
+        userCreationMainSteps = new UserCreationMainSteps();
 
-        postMainSteps.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
+        userCreationMainSteps.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
 
-        patchMainSteps.setAccessToken(postMainSteps.getAccessToken());
+        userChangeDataMainSteps.setAccessToken(userCreationMainSteps.getAccessToken());
     }
 
     @AfterEach
     @DisplayName("Удаление нового пользователя после создания")
     public void deleteNewUser() {
-        postMainSteps.deleteUserIfExists();
+        userCreationMainSteps.deleteUserIfExists();
     }
 
     @ParameterizedTest
     @MethodSource("changeUserDataCredentialsProvider")
     @DisplayName("Попытка изменения почты, имени или пароля с авторизацией")
     public void checkChangeDataEmailPassNameWithAuthorised(String email, String password, String name) {
+
         Response response =
-                patchMainSteps.sendPatchRequestChangeData(email,
+                userChangeDataMainSteps.sendPatchRequestChangeData(email,
                         password, name);
 
         statusCodeSteps.checkSuccessfulCodeStatus200(response);
@@ -64,8 +65,9 @@ public class UserChangeDataTest extends RestBaseClass {
     @MethodSource("changeUserDataCredentialsProviderWithoutEmail")
     @DisplayName("Попытка изменения имени или пароля с авторизацией")
     public void checkChangeDataPassNameWithAuthorised(String password, String name) {
+
         Response response =
-                patchMainSteps.sendPatchRequestChangeDataWithoutEmail(password, name);
+                userChangeDataMainSteps.sendPatchRequestChangeDataWithoutEmail(password, name);
 
         statusCodeSteps.checkSuccessfulCodeStatus200(response);
         responseSteps.checkSuccessfulResponse(response);
@@ -79,8 +81,9 @@ public class UserChangeDataTest extends RestBaseClass {
     @Test
     @DisplayName("Попытка изменения имени или пароля БЕЗ авторизации")
     public void checkChangeDataEmailPassNameWithoutAuthorised() {
+
         Response response =
-                patchMainSteps.sendPatchRequestChangeDataWithoutAuthorised(
+                userChangeDataMainSteps.sendPatchRequestChangeDataWithoutAuthorised(
                         RestBaseClass.TEST_EMAIL,
                         RestBaseClass.TEST_PASSWORD,
                         RestBaseClass.TEST_NAME);
@@ -95,8 +98,9 @@ public class UserChangeDataTest extends RestBaseClass {
     @Test
     @DisplayName("Попытка изменить почту, которая уже используется")
     public void checkChangeDataEmailIsExists() {
+
         Response response =
-                patchMainSteps.sendPatchRequestChangeData(
+                userChangeDataMainSteps.sendPatchRequestChangeData(
                         "",
                         RestBaseClass.TEST_PASSWORD,
                         RestBaseClass.TEST_NAME);

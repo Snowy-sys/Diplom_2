@@ -8,7 +8,7 @@ import java.util.List;
 @Data
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class IngredientListResponseDto {
+
     private boolean success;
     private List<IngredientDto> data;
-
 }

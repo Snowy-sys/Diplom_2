@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 
 import static io.restassured.RestAssured.given;
 
-public class PostMainSteps extends steps.usercreation.PostMainSteps {
+public class OrderCreationMainSteps extends steps.usercreation.UserCreationMainSteps {
 
     private List<IngredientDto> cachedIngredients = Collections.emptyList();
     private List<String> cachedIngredientIds = Collections.emptyList();
@@ -65,7 +65,6 @@ public class PostMainSteps extends steps.usercreation.PostMainSteps {
                 .body(orderCreationPojo)
                 .when()
                 .post(apiOrderCreate);
-
     }
 
     @Step("Создание заказа в системе C авторизацией по эндпоиту /api/orders")
@@ -89,9 +88,5 @@ public class PostMainSteps extends steps.usercreation.PostMainSteps {
                 .body(orderCreationPojo)
                 .when()
                 .post(apiOrderCreate);
-
     }
-
-
-
 }

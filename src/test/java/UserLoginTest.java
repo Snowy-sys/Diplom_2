@@ -9,18 +9,19 @@ import org.junit.jupiter.params.provider.MethodSource;
 import steps.general.GeneralSteps;
 import steps.general.ResponseSteps;
 import steps.general.StatusCodeSteps;
+import steps.usercreation.UserCreationMainSteps;
 import steps.userlogin.MessageSteps;
-import steps.userlogin.PostMainSteps;
+import steps.userlogin.UserLoginMainSteps;
 
 public class UserLoginTest extends RestBaseClass {
 
     private GeneralSteps generalSteps;
     private ResponseSteps responseSteps;
     private StatusCodeSteps statusCodeSteps;
-    private PostMainSteps postMainSteps;
+    private UserLoginMainSteps userLoginMainSteps;
     private MessageSteps messageSteps;
 
-    private steps.usercreation.PostMainSteps postMainStepsUserCreation;
+    private UserCreationMainSteps userCreationMainStepsUserCreation;
 
     @BeforeEach
     @DisplayName("Инициализация конструкторов с шагами тестов и создание нового пользователя")
@@ -28,24 +29,25 @@ public class UserLoginTest extends RestBaseClass {
         generalSteps = new GeneralSteps();
         responseSteps = new ResponseSteps();
         statusCodeSteps = new StatusCodeSteps();
-        postMainSteps = new PostMainSteps();
+        userLoginMainSteps = new UserLoginMainSteps();
         messageSteps = new MessageSteps();
 
-        postMainStepsUserCreation = new steps.usercreation.PostMainSteps();
-        postMainStepsUserCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
+        userCreationMainStepsUserCreation = new UserCreationMainSteps();
+        userCreationMainStepsUserCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
     }
 
     @AfterEach
     @DisplayName("Удаление нового пользователя после создания")
     public void deleteNewUser() {
-        postMainStepsUserCreation.deleteUserIfExists();
+        userCreationMainStepsUserCreation.deleteUserIfExists();
     }
 
     @Test
     @DisplayName("Авторизация пользователя с корректным email и паролем")
     public void userLogIn() {
+
         Response response =
-                postMainSteps.sendPostRequestUserLogin(
+                userLoginMainSteps.sendPostRequestUserLogin(
                         RestBaseClass.TEST_EMAIL,
                         RestBaseClass.TEST_PASSWORD);
 
@@ -64,8 +66,9 @@ public class UserLoginTest extends RestBaseClass {
     @MethodSource("logInUncorrectCredentialsProvider")
     @DisplayName("Попытка авторизации пользователя с неверным email и паролем")
     public void courierLogInWithUncorrectFields(String email, String password) {
+
         Response response =
-                postMainSteps.sendPostRequestUserLogin(email, password);
+                userLoginMainSteps.sendPostRequestUserLogin(email, password);
 
         statusCodeSteps.checkCodeStatusUnauthorized401(response);
         messageSteps.checkUncorrectEmailOrPasswordMessage(response);

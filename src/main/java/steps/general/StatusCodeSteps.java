@@ -36,5 +36,4 @@ public class StatusCodeSteps {
     public void checkCodeStatusBadRequest400(Response response){
         response.then().statusCode(SC_BAD_REQUEST);
     }
-
 }

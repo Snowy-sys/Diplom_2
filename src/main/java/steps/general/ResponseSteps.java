@@ -72,5 +72,4 @@ public class ResponseSteps {
     public void checkUpdatedAtOrders(Response response) {
         response.then().assertThat().body("orders.updatedAt", notNullValue());
     }
-
 }

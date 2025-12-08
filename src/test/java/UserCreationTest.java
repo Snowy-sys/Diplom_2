@@ -10,7 +10,7 @@ import steps.general.GeneralSteps;
 import steps.general.ResponseSteps;
 import steps.general.StatusCodeSteps;
 import steps.usercreation.MessageSteps;
-import steps.usercreation.PostMainSteps;
+import steps.usercreation.UserCreationMainSteps;
 
 public class UserCreationTest extends RestBaseClass {
 
@@ -18,7 +18,7 @@ public class UserCreationTest extends RestBaseClass {
     private ResponseSteps responseSteps;
     private StatusCodeSteps statusCodeSteps;
     private MessageSteps messageSteps;
-    private PostMainSteps postMainSteps;
+    private UserCreationMainSteps userCreationMainSteps;
 
     @BeforeEach
     @DisplayName("Инициализация конструкторов с шагами тестов")
@@ -27,20 +27,21 @@ public class UserCreationTest extends RestBaseClass {
         responseSteps = new ResponseSteps();
         statusCodeSteps = new StatusCodeSteps();
         messageSteps = new MessageSteps();
-        postMainSteps = new PostMainSteps();
+        userCreationMainSteps = new UserCreationMainSteps();
     }
 
     @AfterEach
     @DisplayName("Удаление нового пользователя после создания")
     public void deleteNewUser() {
-        postMainSteps.deleteUserIfExists();
+        userCreationMainSteps.deleteUserIfExists();
     }
 
     @Test
     @DisplayName("Создание нового пользователя")
     public void newUserCreation() {
+
         Response response =
-                postMainSteps.sendPostRequestUserCreation(
+                userCreationMainSteps.sendPostRequestUserCreation(
                         RestBaseClass.TEST_EMAIL,
                         RestBaseClass.TEST_PASSWORD,
                         RestBaseClass.TEST_NAME);
@@ -60,8 +61,9 @@ public class UserCreationTest extends RestBaseClass {
     @Test
     @DisplayName("Попытка создать нового пользователя повторно с аналогичными данными")
     public void newUserCreationRepeat() {
+
         Response firstResponse =
-                postMainSteps.sendPostRequestUserCreation(
+                userCreationMainSteps.sendPostRequestUserCreation(
                         RestBaseClass.TEST_EMAIL,
                         RestBaseClass.TEST_PASSWORD,
                         RestBaseClass.TEST_NAME);
@@ -77,7 +79,7 @@ public class UserCreationTest extends RestBaseClass {
         generalSteps.printResponseBodyToConsole(firstResponse);
 
         Response secondResponse =
-                postMainSteps.sendPostRequestUserCreation(
+                userCreationMainSteps.sendPostRequestUserCreation(
                         RestBaseClass.TEST_EMAIL,
                         RestBaseClass.TEST_PASSWORD,
                         RestBaseClass.TEST_NAME);
@@ -94,8 +96,9 @@ public class UserCreationTest extends RestBaseClass {
     @MethodSource("creationUserCredentialsProvider")
     @DisplayName("Попытка создать пользователя без заполнения обязательных полей")
     public void userCreationWithoutRequiredFields(String email, String password, String name){
+
         Response response =
-                postMainSteps.sendPostRequestUserCreation(email, password, name);
+                userCreationMainSteps.sendPostRequestUserCreation(email, password, name);
 
         statusCodeSteps.checkCodeStatusWithErrorInFieldsOrWithoutFields403(response);
         responseSteps.checkUnsuccessfulResponse(response);

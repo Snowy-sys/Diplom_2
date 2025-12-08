@@ -1,13 +1,12 @@
 package steps.orderuser;
 
-import baseclass.RestBaseClass;
 import io.qameta.allure.Step;
 import io.restassured.response.Response;
-import steps.ordercreation.PostMainSteps;
+import steps.ordercreation.OrderCreationMainSteps;
 
 import static io.restassured.RestAssured.given;
 
-public class GetMainSteps extends PostMainSteps {
+public class OrderUserMainSteps extends OrderCreationMainSteps {
 
     @Step("Получить заказы конкретного пользователя БЕЗ авторизации по эндпоинту /api/orders")
     public Response sendGetRequestCurrentUserWithoutAuthorised() {
@@ -18,7 +17,6 @@ public class GetMainSteps extends PostMainSteps {
                       .when()
                       .get(apiOrderCreate);
         return response;
-
     }
 
     @Step("Получить заказы конкретного пользователя С авторизации по эндпоинту /api/orders")
@@ -37,6 +35,5 @@ public class GetMainSteps extends PostMainSteps {
                 .auth().oauth2(token)
                 .when()
                 .get(apiOrderCreate);
-
     }
 }

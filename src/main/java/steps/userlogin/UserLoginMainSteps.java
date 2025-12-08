@@ -7,7 +7,7 @@ import pojomodels.UserLoginPojo;
 
 import static io.restassured.RestAssured.given;
 
-public class PostMainSteps extends RestBaseClass {
+public class UserLoginMainSteps extends RestBaseClass {
 
     protected String email;
     protected String password;

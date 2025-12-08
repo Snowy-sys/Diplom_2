@@ -9,5 +9,4 @@ public class GeneralSteps {
     public void printResponseBodyToConsole(Response response){
         System.out.println(response.body().asString());
     }
-
 }

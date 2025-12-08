@@ -9,8 +9,8 @@ import org.junit.jupiter.params.provider.MethodSource;
 import steps.general.GeneralSteps;
 import steps.general.ResponseSteps;
 import steps.general.StatusCodeSteps;
-import steps.ordercreation.PostMainSteps;
-import steps.orderuser.GetMainSteps;
+import steps.ordercreation.OrderCreationMainSteps;
+import steps.orderuser.OrderUserMainSteps;
 import steps.orderuser.MessageSteps;
 
 public class OrderUserTest extends RestBaseClass {
@@ -18,11 +18,11 @@ public class OrderUserTest extends RestBaseClass {
     private GeneralSteps generalSteps;
     private ResponseSteps responseSteps;
     private StatusCodeSteps statusCodeSteps;
-    private GetMainSteps getMainSteps;
+    private OrderUserMainSteps orderUserMainSteps;
     private MessageSteps messageSteps;
-    private PostMainSteps postMainStepsOrderCreation;
+    private OrderCreationMainSteps postMainStepsOrderCreation;
 
-    private steps.usercreation.PostMainSteps postMainStepsUserCreation;
+    private OrderCreationMainSteps userCreationMainStepsOrderCreation;
 
     @BeforeEach
     @DisplayName("Инициализация конструкторов с шагами тестов")
@@ -30,24 +30,25 @@ public class OrderUserTest extends RestBaseClass {
         generalSteps = new GeneralSteps();
         responseSteps = new ResponseSteps();
         statusCodeSteps = new StatusCodeSteps();
-        getMainSteps = new GetMainSteps();
+        orderUserMainSteps = new OrderUserMainSteps();
         messageSteps = new MessageSteps();
 
-        postMainStepsUserCreation = new steps.usercreation.PostMainSteps();
-        postMainStepsOrderCreation = new PostMainSteps();
+        userCreationMainStepsOrderCreation = new OrderCreationMainSteps();
+        postMainStepsOrderCreation = new OrderCreationMainSteps();
     }
 
     @AfterEach
     @DisplayName("Удаление нового пользователя после создания")
     public void deleteNewUser() {
-        postMainStepsUserCreation.deleteUserIfExists();
+        userCreationMainStepsOrderCreation.deleteUserIfExists();
     }
 
     @Test
     @DisplayName("Попытка получения заказа конкретного пользователя БЕЗ авторизации")
     public void checkGetOrderCurrentUserWithoutAuthorised() {
+
         Response response =
-                getMainSteps.sendGetRequestCurrentUserWithoutAuthorised();
+                orderUserMainSteps.sendGetRequestCurrentUserWithoutAuthorised();
 
         statusCodeSteps.checkCodeStatusUnauthorized401(response);
         responseSteps.checkUnsuccessfulResponse(response);
@@ -61,9 +62,9 @@ public class OrderUserTest extends RestBaseClass {
     @DisplayName("Попытка получения заказа конкретного пользователя C авторизацией")
     public void checkGetOrderCurrentUserWithAuthorised(int i1) {
 
-        postMainStepsUserCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
-        postMainStepsOrderCreation.setAccessToken(postMainStepsUserCreation.getAccessToken());
-        getMainSteps.setAccessToken(postMainStepsUserCreation.getAccessToken());
+        userCreationMainStepsOrderCreation.sendPostRequestUserCreation(TEST_EMAIL,TEST_PASSWORD,TEST_NAME);
+        postMainStepsOrderCreation.setAccessToken(userCreationMainStepsOrderCreation.getAccessToken());
+        orderUserMainSteps.setAccessToken(userCreationMainStepsOrderCreation.getAccessToken());
 
         postMainStepsOrderCreation.sendGetRequestListIngredient();
         String id1 = postMainStepsOrderCreation.getIngredientIdByIndex(i1);
@@ -72,7 +73,7 @@ public class OrderUserTest extends RestBaseClass {
                 postMainStepsOrderCreation.sendPostRequestOrderCreationWithAuthorised(new String[]{id1});
 
         Response response =
-                getMainSteps.sendGetRequestCurrentUserWithAuthorised();
+                orderUserMainSteps.sendGetRequestCurrentUserWithAuthorised();
 
         statusCodeSteps.checkSuccessfulCodeStatus200(response);
         responseSteps.checkSuccessfulResponse(response);
